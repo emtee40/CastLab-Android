@@ -106,7 +106,7 @@ const Main: React.FC = () => {
                 }
                 //Get the internal network ip address of the device
                 const ip: string = await Network.getIpAddressAsync();
-                uri = `http://${ip}:${SERVER_PORT}/${serverFileName}`;
+                uri = `http://${ip}:${SERVER_PORT}/${encodeURI(serverFileName)}`;
                 if (uri) {
                     //Start casting the new media
                     await castManager.castMedia(
